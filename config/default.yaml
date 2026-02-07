@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------
+# Default configuration for TE-accelerated Gemma inference/training
+# ---------------------------------------------------------------
+
+# HuggingFace model identifier
+model_name: "google/gemma-7b"
+
+# Precision settings
+mixed_precision: "bf16"
+fp8: false
+fp8_model_weights_filename: null   # Path to pre-calibrated FP8 weights
+quantized_model_init: false
+
+# CUDA Graphs (for maximum decode throughput)
+generation_cuda_graphs: false
+cuda_graphs_static_batch_size: 64
+cuda_graphs_static_max_seq_len: 512
+cuda_graphs_static_max_context_len: 512
+
+# Sequence / batching
+batch_size: 64
+max_seq_length: 512
+
+# Fine-tuning
+dataset_name: "timdettmers/openassistant-guanaco"
+dataset_text_field: "text"
+learning_rate: 1.41e-5
+gradient_accumulation_steps: 1
+num_warmup_steps: 5
+num_training_steps: 10
+
+# QKV fusion
+fuse_qkv_params: false
+
+# KV cache
+is_paged: false
+
+# Weights cache (leave empty to auto-download)
+weights_cache_dir: ""

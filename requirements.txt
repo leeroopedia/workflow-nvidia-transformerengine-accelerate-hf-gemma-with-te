@@ -1,0 +1,14 @@
+# Core dependencies
+torch>=2.1.0
+transformer_engine>=1.7.0
+transformers>=4.42.0
+accelerate>=0.30.0
+datasets>=2.14.0
+sentencepiece>=0.2.0
+huggingface_hub>=0.20.0
+
+# Configuration
+pyyaml>=6.0
+
+# Optional: for benchmarking
+einops>=0.7.0
